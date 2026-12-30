@@ -2,7 +2,7 @@
 
 코코넛 라이팅 재고관리 웹앱을 휴대폰 홈 화면에 로고 아이콘으로 추가해 쓰기 위한 GitHub Pages 패키지입니다.
 
-- 바로가기 주소: https://gamukeun-coder.github.io/coconut-inventory/
+- 바로가기 주소: https://gamukeun-coder.github.io/Coconut-inventory/
 - 재고 앱 주소: https://script.google.com/macros/s/AKfycbzcCY4jXVPvoA24x1Grt_7-iNihciHdPeSIVNPeCg9cSwA_wZxbio6XDN4BHYcav4YG/exec
 
 ## 처음 한 번만
