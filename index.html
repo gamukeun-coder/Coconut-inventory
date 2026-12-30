@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>코코넛 재고</title>
+  <meta name="theme-color" content="#F7F0ED">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="코코넛 재고">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #F7F0ED;
+      color: #0B162B;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #FFFFFF;
+      border-radius: 28px;
+      padding: 36px 24px 28px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(11, 22, 43, 0.08);
+    }
+    .logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(2, 46, 103, 0.12);
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #022E67;
+    }
+    p.sub {
+      margin: 0 0 26px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #5C6678;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      line-height: 52px;
+      border: 0;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: #022E67;
+      color: #FFFFFF;
+    }
+    .btn-install {
+      background: #F99F03;
+      color: #0B162B;
+      display: none;
+    }
+    .guide {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #ECE6E2;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #6B7280;
+    }
+    .guide strong {
+      color: #0B162B;
+    }
+    .redirect-note {
+      display: none;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #5C6678;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="./icon-512.png" alt="코코넛 라이팅 로고">
+    <h1>코코넛 재고</h1>
+    <p class="sub" id="subtitle">코코넛 라이팅 재고관리 웹앱 바로가기</p>
+
+    <button id="installBtn" class="btn btn-install" type="button">홈 화면에 로고 앱으로 추가</button>
+    <a id="openBtn" class="btn btn-primary" href="https://script.google.com/macros/s/AKfycbzcCY4jXVPvoA24x1Grt_7-iNihciHdPeSIVNPeCg9cSwA_wZxbio6XDN4BHYcav4YG/exec">재고 앱 바로 열기</a>
+
+    <p class="redirect-note" id="redirectNote">재고관리 앱으로 이동 중이에요...</p>
+
+    <div class="guide" id="guideBox">
+      <strong>처음 한 번만 추가해 두세요!</strong><br>
+      안드로이드 Chrome: 우측 상단 <strong>⋮ → 홈 화면에 추가</strong><br>
+      아이폰 Safari: 하단 <strong>공유(□↑) → 홈 화면에 추가</strong><br>
+      다음부터 아이콘을 누르면 바로 재고 앱이 열립니다.
+    </div>
+  </main>
+
+  <script>
+    const TARGET_URL = "https://script.google.com/macros/s/AKfycbzcCY4jXVPvoA24x1Grt_7-iNihciHdPeSIVNPeCg9cSwA_wZxbio6XDN4BHYcav4YG/exec";
+    const params = new URLSearchParams(window.location.search);
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true ||
+      params.get('from') === 'homescreen';
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    if (isStandalone) {
+      document.getElementById('subtitle').style.display = 'none';
+      document.getElementById('openBtn').style.display = 'none';
+      document.getElementById('guideBox').style.display = 'none';
+      document.getElementById('redirectNote').style.display = 'block';
+      window.location.replace(TARGET_URL);
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
